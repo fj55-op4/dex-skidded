@@ -18698,7 +18698,9 @@ local function main()
 		Button.MouseButton1Click:Connect(function()
 			local fileName = FilenameTextBox.TextBox.Text:gsub("{TIMESTAMP}", os.date("%d-%m-%Y_%H-%M-%S"))
 			window:SetTitle("Save Instance - Saving")
-			local s, result = pcall(env.saveinstance, game, fileName, SaveInstanceArgs)
+			local options = table.clone(SaveInstanceArgs)
+            options.FilePath = fileName
+            local s, result = pcall(env.saveinstance, game, options)
 			if s then
 				window:SetTitle("Save Instance - Saved")
 			else
